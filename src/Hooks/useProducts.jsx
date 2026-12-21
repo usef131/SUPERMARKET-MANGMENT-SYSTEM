@@ -1,4 +1,5 @@
 import {useState , useEffect} from "react"
+import axios from "axios"
 
 export const useProducts = (url) => {
 
@@ -9,12 +10,8 @@ export const useProducts = (url) => {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error(`Error Status: ${response.status}`);
-                }   
-                const result = await response.json();
-                setData(result);
+                const response = await axios.get(url);
+                setData(response.data);
             } catch (err) {
                 setError(err.message);
             } finally {

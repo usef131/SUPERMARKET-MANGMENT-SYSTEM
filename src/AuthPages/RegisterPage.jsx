@@ -10,7 +10,7 @@ import {
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 export default function RegisterPage() {
@@ -261,12 +261,12 @@ export default function RegisterPage() {
 
                                     {" "}
 
-                                    <a
-                                        href="/"
+                                    <Link
+                                        to="/"
                                         className="text-decoration-none fw-semibold"
                                     >
                                         Login
-                                    </a>
+                                    </Link>
 
                                 </div>
 

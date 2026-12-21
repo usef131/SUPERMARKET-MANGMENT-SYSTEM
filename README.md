@@ -4,6 +4,10 @@ A simple and efficient Supermarket Management System designed to manage products
 
 ---
 
+**[Live demo](https://usef131.github.io/SUPERMARKET-MANGMENT-SYSTEM/)**: log in as `manager@example.com` or `cashier@example.com` with the password `demo`. Changes stay in your browser.
+
+---
+
 ## Overview
 
 This project simulates a real-world supermarket system where users can:
@@ -50,6 +54,16 @@ This project simulates a real-world supermarket system where users can:
 - State Management using Context API
 - Component Reusability
 - Cart Logic Implementation
+---
+
+## Updating the Live Demo
+
+The live site shows the built files in `demo/`. After changing the app, run this and commit the `demo` folder:
+
+```sh
+npm run build:demo
+```
+
 ---
 
 ## Future Improvements

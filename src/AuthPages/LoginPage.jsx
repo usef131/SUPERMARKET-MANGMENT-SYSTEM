@@ -9,6 +9,7 @@ import {
 } from "react-bootstrap";
 import { useAuth } from "../Context/AuthContext.jsx";
 import { Link } from "react-router-dom";
+import DemoNotice from "../demo/DemoNotice.jsx";
 export default function LoginPage() {
 
 
@@ -39,6 +40,7 @@ export default function LoginPage() {
                 <Row className="justify-content-center">
                     <h1 className="text-center mb-4 ">Login Page</h1>
                     <Col md={5}>
+                        {import.meta.env.MODE === "demo" && <DemoNotice />}
                         <Card
                             className="shadow-lg border-0"
                             style={{ borderRadius: "20px" }}
