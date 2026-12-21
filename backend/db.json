@@ -292,80 +292,80 @@
   "Users": [
     {
       "id": "1",
-      "username": "Youssef1234",
-      "email": "youssefahemd729@gmail.com",
-      "password": "1234",
+      "username": "Demo Manager",
+      "email": "manager@example.com",
+      "password": "demo",
       "role": "manager"
     },
     {
       "id": "2",
-      "username": "Beshoy1234",
-      "email": "hbeshoy1@gmail.com",
-      "password": "1234",
+      "username": "Demo Manager 2",
+      "email": "manager2@example.com",
+      "password": "demo",
       "role": "manager"
     },
     {
       "id": "3",
-      "username": "Talaat1234",
-      "email": "talaat1234@gmail.com",
-      "password": "1234",
+      "username": "Demo Cashier",
+      "email": "cashier@example.com",
+      "password": "demo",
       "role": "cashier"
     },
     {
-      "username": "CandyHany",
-      "email": "candy@gmail.com",
-      "password": "candy",
-      "role": "manager",
-      "id": "G9rp4N_CBzU"
+      "id": "G9rp4N_CBzU",
+      "username": "Demo Manager 3",
+      "email": "manager3@example.com",
+      "password": "demo",
+      "role": "manager"
     },
     {
-      "username": "GinaEmil",
-      "email": "gina@gmail.com",
-      "password": "gina",
-      "role": "manager",
-      "id": "9-SP1lg5vmA"
+      "id": "9-SP1lg5vmA",
+      "username": "Demo Manager 4",
+      "email": "manager4@example.com",
+      "password": "demo",
+      "role": "manager"
     },
     {
-      "username": "abouabdou",
-      "email": "ahmed@gmail.com",
-      "password": "ahmed",
-      "role": "cashier",
-      "id": "bkDiX_whO3Y"
+      "id": "bkDiX_whO3Y",
+      "username": "Demo Cashier 2",
+      "email": "cashier2@example.com",
+      "password": "demo",
+      "role": "cashier"
     },
     {
-      "username": "karim",
-      "email": "keks@gmail.com",
-      "password": "keks",
-      "role": "cashier",
-      "id": "dYulZwVH0kg"
+      "id": "dYulZwVH0kg",
+      "username": "Demo Cashier 3",
+      "email": "cashier3@example.com",
+      "password": "demo",
+      "role": "cashier"
     },
     {
-      "username": "mariam",
-      "email": "mariam@gmail.com",
-      "password": "1234",
-      "role": "cashier",
-      "id": "XpezHob_er8"
+      "id": "XpezHob_er8",
+      "username": "Demo Cashier 4",
+      "email": "cashier4@example.com",
+      "password": "demo",
+      "role": "cashier"
     },
     {
-      "username": "s3ody",
-      "email": "s3ody@gmail.com",
-      "password": "1234",
-      "role": "cashier",
-      "id": "--O8MdZrQW4"
+      "id": "--O8MdZrQW4",
+      "username": "Demo Cashier 5",
+      "email": "cashier5@example.com",
+      "password": "demo",
+      "role": "cashier"
     },
     {
-      "username": "jana",
-      "email": "jana@gmail.com",
-      "password": "1234",
-      "role": "manager",
-      "id": "bJMIJ0kiy68"
+      "id": "bJMIJ0kiy68",
+      "username": "Demo Manager 5",
+      "email": "manager5@example.com",
+      "password": "demo",
+      "role": "manager"
     },
     {
-      "username": "yassin",
-      "email": "yassin@gmail.com",
-      "password": "1234",
-      "role": "cashier",
-      "id": "CEF1PZJDZxA"
+      "id": "CEF1PZJDZxA",
+      "username": "Demo Cashier 6",
+      "email": "cashier6@example.com",
+      "password": "demo",
+      "role": "cashier"
     }
   ],
   "OrdersLog": [
@@ -391,7 +391,7 @@
       ],
       "totalPrice": 45,
       "dateTime": "2024-06-01T10:00:00Z",
-      "CashierUserName": "Talaat1234"
+      "CashierUserName": "Demo Cashier"
     },
     {
       "products": [
@@ -442,7 +442,7 @@
       ],
       "totalPrice": "80.00",
       "dateTime": "2026-05-08T00:12:43.227Z",
-      "CashierUserName": "abouabdou",
+      "CashierUserName": "Demo Cashier 2",
       "id": "40UBU4rV-ug"
     },
     {
@@ -477,7 +477,7 @@
       ],
       "totalPrice": "89.94",
       "dateTime": "2026-05-08T00:21:23.611Z",
-      "CashierUserName": "abouabdou",
+      "CashierUserName": "Demo Cashier 2",
       "id": "qLbNrFz78DU"
     },
     {
@@ -530,7 +530,7 @@
       ],
       "totalPrice": "313.68",
       "dateTime": "2026-05-08T07:55:28.742Z",
-      "CashierUserName": "abouabdou",
+      "CashierUserName": "Demo Cashier 2",
       "id": "VFmKZ2aB-_k"
     },
     {
@@ -565,7 +565,7 @@
       ],
       "totalPrice": "218.95",
       "dateTime": "2026-05-08T07:58:47.269Z",
-      "CashierUserName": "karim",
+      "CashierUserName": "Demo Cashier 3",
       "id": "3qdFARs9vTU"
     },
     {
@@ -600,7 +600,7 @@
       ],
       "totalPrice": "32.92",
       "dateTime": "2026-05-08T08:14:59.338Z",
-      "CashierUserName": "karim",
+      "CashierUserName": "Demo Cashier 3",
       "id": "ok01-UV7xro"
     }
   ]
