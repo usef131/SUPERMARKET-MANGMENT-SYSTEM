@@ -3,7 +3,6 @@ import { toast } from 'react-toastify'
 import { useLocalStorage } from "../Hooks/useLocalStorage";
 import axios from "axios";
 import swal from "sweetalert2";
-import { useProducts } from "../Hooks/useProducts";
 const CartContext = createContext();
 
 const url = "http://localhost:3000/products";
@@ -15,7 +14,6 @@ export const useCart = () => {
 export const CartProvider = ({ children }) => {
 
     const [cartItems, setCartItems] = useLocalStorage("cart", [])
-    const { fetchProducts } = useProducts(url);
 
     // Add To Cart
     const addToCart = (product) => {
@@ -37,8 +35,6 @@ export const CartProvider = ({ children }) => {
             autoClose: 1000,
             hideProgressBar: false,
         });
-
-        fetchProducts();
     };
     // Remove Item From Cart
     const removeFromCart = (id) => {
@@ -72,7 +68,6 @@ export const CartProvider = ({ children }) => {
             return item;
         })
         setCartItems(updatedCart);
-        fetchProducts();
     };
 
     const NumberOfItemsInCart = cartItems.reduce((total, item) => total + item.quantity, 0);
@@ -88,8 +83,14 @@ export const CartProvider = ({ children }) => {
         return response;
     }
     
-    const ConfirmCheckout =() => {
-         swal.fire({
+    // Reads the current stock from the server, because the cart holds an old copy
+    const getCurrentProducts = () =>
+        Promise.all(
+            cartItems.map(async (item) => (await axios.get(`${url}/${item.id}`)).data)
+        );
+
+    const ConfirmCheckout = async () => {
+        const answer = await swal.fire({
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
             icon: 'warning',
@@ -97,27 +98,52 @@ export const CartProvider = ({ children }) => {
             confirmButtonColor: '#3eb517',
             cancelButtonColor: '#d33',
             confirmButtonText: 'Confirm Checkout'
-          }).then((result) => {
-            if (result.isConfirmed) {
-                    decreaseStockOnCheckout();
-                swal.fire(
-                'Checked out!',
-                'Your order has been placed.',
-                'success')
+        });
 
-                 saveOrderLog({
-                    products: cartItems,
-                    totalPrice: cartTotalPrices.toFixed(2),
-                    dateTime: new Date().toISOString(),
-                    CashierUserName: JSON.parse(localStorage.getItem("user"))?.username || "Unknown Cashier"
-                });
-                clearCart();
+        if (!answer.isConfirmed) return;
+
+        try {
+            const products = await getCurrentProducts();
+
+            // Check every item before changing anything
+            const shortages = cartItems
+                .map((item, index) => ({ item, stock: Number(products[index].stock) }))
+                .filter(({ item, stock }) => item.quantity > stock);
+
+            if (shortages.length > 0) {
+                await swal.fire(
+                    'Not enough stock',
+                    shortages
+                        .map(({ item, stock }) => `${item.name}: ${item.quantity} in cart, ${stock} left`)
+                        .join('; '),
+                    'error'
+                );
+                return;
             }
-            })
+
+            for (const [index, item] of cartItems.entries()) {
+                const product = products[index];
+                await axios.put(`${url}/${product.id}`, {
+                    ...product,
+                    stock: Number(product.stock) - item.quantity,
+                });
+            }
+
+            await saveOrderLog({
+                products: cartItems,
+                totalPrice: cartTotalPrices.toFixed(2),
+                dateTime: new Date().toISOString(),
+                CashierUserName: JSON.parse(localStorage.getItem("user"))?.username || "Unknown Cashier"
+            });
+
+            clearCart();
+            swal.fire('Checked out!', 'Your order has been placed.', 'success');
+        } catch (error) {
+            console.error("Checkout failed:", error);
+            swal.fire('Checkout failed', 'The order could not be completed. Please try again.', 'error');
+        }
     }
 
-
-    
     const UpdateProduct = async (updatedProduct) => {
 
         const response = await axios.put(`${url}/${updatedProduct.id}`, updatedProduct);
@@ -127,36 +153,6 @@ export const CartProvider = ({ children }) => {
     const saveOrderLog = async (orderDetails) => {
         const response = await axios.post("http://localhost:3000/OrdersLog", orderDetails);
         return response;
-    }
-
-    const updatedStock = async (productId, quantity) => {
-        try {
-            const response = await axios.get(`${url}/${productId}`);
-            const product = response.data;
-            let newStock = product.stock
-
-            if(quantity > product.stock) {
-                throw new Error("Not enough stock available");
-            }
-            else{
-            newStock = product.stock - quantity;
-            }
-
-            if (newStock < 0) {
-                newStock = product.stock;
-                throw new Error("Not enough stock available");
-            }
-
-            await axios.put(`${url}/${productId}`, { ...product, stock: newStock });
-        } catch (error) {
-            console.error("Error updating stock:", error);
-        }
-    }
-
-    const decreaseStockOnCheckout = async () => {
-        for (const item of cartItems) {
-            await updatedStock(item.id, item.quantity);
-        }
     }
 
    const isStockAvailable = (product) => {
