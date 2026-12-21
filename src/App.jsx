@@ -14,6 +14,7 @@ import CashierNavBar from "./CashierComponents/CashierNavBar";
 
 import LoginPage from "./AuthPages/LoginPage";
 import RegisterPage from "./AuthPages/RegisterPage";
+import ProtectedRoute from "./AuthPages/ProtectedRoute";
 import ManagerHomePage from "./MangerComponents/ManagerHomePage";
 
 function App() {
@@ -27,86 +28,90 @@ function App() {
         <Route path="/register" element={<RegisterPage />} />
 
         {/* Manager */}
-        <Route
-          path="/ManagerHomePage"
-          element={
-            <>
-              <ManagerNavBar />
-              <ManagerHomePage />
-            </>
-          }
-        />
+        <Route element={<ProtectedRoute role="manager" />}>
+          <Route
+            path="/ManagerHomePage"
+            element={
+              <>
+                <ManagerNavBar />
+                <ManagerHomePage />
+              </>
+            }
+          />
 
-        <Route
-          path="/add-product"
-          element={
-            <>
-              <ManagerNavBar />
-              <AddProduct />
-            </>
-          }
-        />
+          <Route
+            path="/add-product"
+            element={
+              <>
+                <ManagerNavBar />
+                <AddProduct />
+              </>
+            }
+          />
 
-        <Route
-          path="/delete-product"
-          element={
-            <>
-              <ManagerNavBar />
-              <DeleteProduct />
-            </>
-          }
-        />
+          <Route
+            path="/delete-product"
+            element={
+              <>
+                <ManagerNavBar />
+                <DeleteProduct />
+              </>
+            }
+          />
 
-        <Route
-          path="/update-product-page"
-          element={
-            <>
-              <ManagerNavBar />
-              <UpdateProductPage />
-            </>
-          }
-        />
+          <Route
+            path="/update-product-page"
+            element={
+              <>
+                <ManagerNavBar />
+                <UpdateProductPage />
+              </>
+            }
+          />
 
-        <Route
-          path="/update-product-logic/:id"
-          element={
-            <>
-              <ManagerNavBar />
-              <UpdateProductLogic />
-            </>
-          }
-        />
+          <Route
+            path="/update-product-logic/:id"
+            element={
+              <>
+                <ManagerNavBar />
+                <UpdateProductLogic />
+              </>
+            }
+          />
+        </Route>
 
         {/* Cashier */}
-        <Route
-          path="/CashierHomePage"
-          element={
-            <>
-              <CashierNavBar />
-              <Home />
-            </>
-          }
-        />
+        <Route element={<ProtectedRoute role="cashier" />}>
+          <Route
+            path="/CashierHomePage"
+            element={
+              <>
+                <CashierNavBar />
+                <Home />
+              </>
+            }
+          />
 
-        <Route
-          path="/cart"
-          element={
-            <>
-              <CashierNavBar />
-              <ShowCart />
-            </>
-          }
-        />
+          <Route
+            path="/cart"
+            element={
+              <>
+                <CashierNavBar />
+                <ShowCart />
+              </>
+            }
+          />
 
-        <Route
-          path="/contact"
-          element={
-            <>
-              <CashierNavBar />
-              <Contact />
-            </>
-          }
-        />
+          <Route
+            path="/contact"
+            element={
+              <>
+                <CashierNavBar />
+                <Contact />
+              </>
+            }
+          />
+        </Route>
       </Routes>
     </>
   );

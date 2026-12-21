@@ -10,12 +10,21 @@ export const useAuth = () => {
 
 const url = "http://localhost:3000/Users";
 
+// Keeps the user logged in after a page refresh
+const getSavedUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("user"));
+  } catch {
+    return null;
+  }
+};
+
 export const AuthProvider = ({ children }) => {
   const navigate = useNavigate();
 
   const { data = [] } = useManagers(url);
 
-  const [currentUser, setCurrentUser] = useState(null);
+  const [currentUser, setCurrentUser] = useState(getSavedUser);
 
   // ================= CHECK USER =================
   const CheckUser = (Email, Password, role) => {
